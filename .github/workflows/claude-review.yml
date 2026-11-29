@@ -31,12 +31,8 @@ jobs:
     # beskyttelsen om den delte fila endres. Kadensen for øvrig (draft,
     # dependabot, `@claude`) styres fortsatt der.
     if: >-
-      (github.event_name == 'pull_request' &&
-       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'),
-                github.event.pull_request.author_association)) ||
-      (github.event_name == 'issue_comment' &&
-       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'),
-                github.event.comment.author_association))
+      (github.event_name != 'pull_request' || vars.CI_AUTOMATIC == 'true') &&
+      ((github.event_name == 'pull_request' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)) || (github.event_name == 'issue_comment' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)))
     # MÅ stå her, ikke i den gjenbrukbare workflowen. En kalt workflow kan
     # bare få rettigheter kalleren allerede har — og repoets standard er
     # `read`. Uten dette avviser GitHub kallet med `startup_failure` før

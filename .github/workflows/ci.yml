@@ -2,13 +2,29 @@ name: CI
 
 on:
   workflow_dispatch:
+  workflow_call:
   pull_request:
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  light:
+    name: PR diff check
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - run: git diff --check HEAD^ HEAD
+
   build:
     if: github.event_name != 'pull_request' || vars.CI_AUTOMATIC == 'true'
     name: Typecheck, lint & build
@@ -20,6 +36,8 @@ jobs:
       AUTH_SECRET: ci-build-secret
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
@@ -58,6 +76,8 @@ jobs:
       FEATURE_PAYMENT_ADMIN: "true"
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc

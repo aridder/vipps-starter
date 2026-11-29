@@ -130,7 +130,7 @@ secrets or deployed resource identifiers. See `docs/MODULES.md`.
 ## GitHub CI cost policy (2026-11-29)
 
 Heavy pull-request checks are opt-in: set repository variable `CI_AUTOMATIC=true`
-to restore them. Run the documented local gate before submitting changes.
+to restore them. Choose local checks by risk; see the testing and publication policy below.
 A skipped GitHub check is not evidence that tests passed. Main-branch deployment
 checks and deployment dependencies remain in place. Manual workflow dispatch can
 run checks; existing deployment conditions still apply and may deploy on main.
@@ -138,3 +138,19 @@ Scheduled app verification is removed. Visual and persona reviews in the main
 workflow require manual dispatch or the opt-in variable; explicit visual-review
 label workflows remain available. This policy supersedes earlier automatic PR
 CI cadence descriptions in this guide.
+
+## Testing and publication policy (2026-11-29)
+
+Use the smallest reliable check after a meaningful batch of changes. Run targeted
+tests first; use `./scripts/dev check` when shared code or type boundaries need it.
+Full `./scripts/dev verify` is reserved for broad runtime, build/dependency,
+database, authentication/payment changes or insufficient targeted coverage.
+Do not repeat full testing after every commit, push or review correction. Pure
+documentation/configuration corrections need their relevant checks, not the whole
+application suite. Report exactly what ran, failed or was skipped; local checks
+and a light PR status are not full CI evidence. Keep focused regression tests and
+review for security and data boundaries.
+
+Merge does not publish. Publication is requested manually and runs the full gate
+on the same commit before deployment; do not dispatch a duplicate full CI run
+first. Existing environment, identity, migration and health gates still apply.

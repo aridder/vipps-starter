@@ -76,5 +76,21 @@ than at runtime.
 2. `npm run check` until green.
 3. `npm run lint` if you touched components.
 4. `npm run test:e2e` for UI/flows; look at the screenshots.
-5. `npm run verify` before committing.
+5. Risk-selected final checks before committing; full `verify` only for broad risk or insufficient coverage.
 6. Open a PR — CI re-runs everything and posts screenshots inline.
+
+## Testing and publication policy (2026-11-29)
+
+Use the smallest reliable check after a meaningful batch of changes. Run targeted
+tests first; use `./scripts/dev check` when shared code or type boundaries need it.
+Full `./scripts/dev verify` is reserved for broad runtime, build/dependency,
+database, authentication/payment changes or insufficient targeted coverage.
+Do not repeat full testing after every commit, push or review correction. Pure
+documentation/configuration corrections need their relevant checks, not the whole
+application suite. Report exactly what ran, failed or was skipped; local checks
+and a light PR status are not full CI evidence. Keep focused regression tests and
+review for security and data boundaries.
+
+Merge does not publish. Publication is requested manually and runs the full gate
+on the same commit before deployment; do not dispatch a duplicate full CI run
+first. Existing environment, identity, migration and health gates still apply.

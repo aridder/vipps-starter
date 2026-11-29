@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  workflow_dispatch:
   pull_request:
 
 concurrency:
@@ -9,6 +10,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'pull_request' || vars.CI_AUTOMATIC == 'true'
     name: Typecheck, lint & build
     runs-on: ubuntu-latest
     env:
@@ -26,6 +28,7 @@ jobs:
       - run: npm run verify
 
   e2e:
+    if: github.event_name != 'pull_request' || vars.CI_AUTOMATIC == 'true'
     name: E2E (Playwright)
     runs-on: ubuntu-latest
     permissions:

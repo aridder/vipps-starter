@@ -126,3 +126,15 @@ secrets or deployed resource identifiers. See `docs/MODULES.md`.
 - `docs/MODULES.md` — product-module contract
 - `docs/ILLUSTRATIONS.md` — shared code-native illustration language
 - `README.md` — stack and product overview
+
+## GitHub CI cost policy (2026-11-29)
+
+Heavy pull-request checks are opt-in: set repository variable `CI_AUTOMATIC=true`
+to restore them. Run the documented local gate before submitting changes.
+A skipped GitHub check is not evidence that tests passed. Main-branch deployment
+checks and deployment dependencies remain in place. Manual workflow dispatch can
+run checks; existing deployment conditions still apply and may deploy on main.
+Scheduled app verification is removed. Visual and persona reviews in the main
+workflow require manual dispatch or the opt-in variable; explicit visual-review
+label workflows remain available. This policy supersedes earlier automatic PR
+CI cadence descriptions in this guide.

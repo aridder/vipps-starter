@@ -154,3 +154,9 @@ review for security and data boundaries.
 Merge does not publish. Publication is requested manually and runs the full gate
 on the same commit before deployment; do not dispatch a duplicate full CI run
 first. Existing environment, identity, migration and health gates still apply.
+
+<!-- execution-policy:start -->
+Read [the shared execution policy](docs/EXECUTION-POLICY.md) before choosing
+checks or publishing. It supersedes older test-frequency and automatic-publication
+instructions; local safety invariants and release gates still apply.
+<!-- execution-policy:end -->

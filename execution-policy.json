@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "source": "aridder/app-plattform",
+  "sha256": "81f890c90b888cec0b466144c1a964ed56866d9cfe619db7e47975a74cb2aa15",
+  "workflowBaseline": {
+    ".github/workflows/ci.yml": {
+      "sha256": "3a4b9ccc17340cd11895ca5d1cec7b237b15d8245f59cb2d98137c85a02300c5"
+    },
+    ".github/workflows/claude-review.yml": {
+      "sha256": "dfbd824dd77ebac2bf0182122356022a4c7268e0cdda6ff249290f08417d4b6c"
+    },
+    ".github/workflows/deploy.yml": {
+      "sha256": "815fc6b0bd03b8fec9d5e8ef6108f0007eacc6f129fa1d2cedbb100220a66fc4"
+    }
+  }
+}

@@ -20,5 +20,8 @@ export async function register() {
   configureAzureMonitor({
     azureMonitorExporterOptions: { connectionString },
     samplingRatio,
+    // The package ignores samplingRatio while its own limit of five traces per
+    // second is on, and health probes never reach that limit.
+    tracesPerSecond: 0,
   });
 }
